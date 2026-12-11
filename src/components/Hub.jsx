@@ -234,27 +234,21 @@ export default function Hub({ onSelect, onReplay }) {
             <p className="hub-welcome-aside-title">At a glance</p>
 
             <div className="welcome-fact">
-              <span className="welcome-fact-num">04</span>
-              <span>
-                <strong>Celebrations</strong>
-                <small>Mehndi · Sangeet · Haldi · Shaadi</small>
-              </span>
+              <span className="welcome-fact-label">Celebrations</span>
+              <strong>Four celebrations</strong>
+              <small>Mehndi · Sangeet · Haldi · Shaadi</small>
             </div>
 
             <div className="welcome-fact">
-              <span className="welcome-fact-num">03</span>
-              <span>
-                <strong>Days together</strong>
-                <small>20 — 22 February 2027</small>
-              </span>
+              <span className="welcome-fact-label">Days together</span>
+              <strong>Three golden days</strong>
+              <small>20 — 22 February 2027</small>
             </div>
 
             <div className="welcome-fact">
-              <span className="welcome-fact-num">01</span>
-              <span>
-                <strong>{WEDDING.city}</strong>
-                <small>{WEDDING.venue}</small>
-              </span>
+              <span className="welcome-fact-label">The venue</span>
+              <strong>{WEDDING.venue}</strong>
+              <small>{WEDDING.city}</small>
             </div>
 
             <p className="hub-welcome-aside-note">

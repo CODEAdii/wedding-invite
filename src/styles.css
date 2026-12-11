@@ -771,32 +771,32 @@ svg {
 
 .welcome-fact {
   display: flex;
-  align-items: baseline;
-  gap: 14px;
+  flex-direction: column;
+  gap: 3px;
   padding-bottom: 13px;
   border-bottom: 1px solid rgba(201, 162, 75, 0.22);
 }
 
-.welcome-fact-num {
-  min-width: 2.3ch;
-  font-family: var(--font-serif);
-  font-size: clamp(1.45rem, 3vw, 1.9rem);
-  line-height: 1;
-  color: var(--maroon);
+.welcome-fact-label {
+  font-family: var(--font-sans);
+  font-size: clamp(0.4rem, 1vw, 0.45rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #8a6a2a;
 }
 
 .welcome-fact strong {
   display: block;
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: clamp(0.88rem, 1.8vw, 0.98rem);
+  font-size: clamp(0.9rem, 1.8vw, 1rem);
   letter-spacing: 0.02em;
   color: var(--maroon);
 }
 
 .welcome-fact small {
   display: block;
-  margin-top: 3px;
+  margin-top: 1px;
   font-family: var(--font-sans);
   font-size: clamp(0.4rem, 1vw, 0.45rem);
   line-height: 1.6;
