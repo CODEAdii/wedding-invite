@@ -57,9 +57,10 @@ the arrows on desktop) to move between the four celebrations; the fifth card is 
 Scroll inside a card for all its details, or use the **Next** link at the end of the card.
 Escape or “All celebrations” closes the deck and returns to the hub.
 
-Little details: card-to-fullscreen expansion, themed paisley, sun, peacock-feather and mandap
-line art, floating petals in each celebration's colours, a progress line and swipe dots,
-slow shimmer on the names, staggered text reveals, and reduced-motion support.
+Little details: card-to-fullscreen expansion, a scroll-triggered zoom-in reveal on the celebration
+cards, themed paisley, sun, peacock-feather and mandap line art, floating petals in each
+celebration's colours, a progress line and swipe dots, slow shimmer on the names, staggered
+text reveals, and reduced-motion support.
 
 ## Make it yours
 

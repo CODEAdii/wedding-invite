@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { CornerFlourish, Divider, EventIcon, Mandala } from './Ornaments'
 import { CoupleArt } from './Art'
 import Moments from './Moments'
@@ -95,6 +95,31 @@ export default function Hub({ onSelect, onReplay }) {
   const scrollToWedding = () => {
     weddingRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
   }
+
+  useEffect(() => {
+    const cards = eventsRef.current?.querySelectorAll('.ticket-reveal')
+    if (!cards?.length) return
+
+    if (!('IntersectionObserver' in window)) {
+      cards.forEach((card) => card.classList.add('is-visible'))
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible')
+            observer.unobserve(entry.target)
+          }
+        })
+      },
+      { threshold: 0.18, rootMargin: '0px 0px -6% 0px' },
+    )
+
+    cards.forEach((card) => observer.observe(card))
+    return () => observer.disconnect()
+  }, [])
 
   return (
     <div className="hub">
@@ -260,11 +285,12 @@ export default function Hub({ onSelect, onReplay }) {
 
           <div className="ticket-grid">
             {EVENTS.map((event, index) => (
-              <Ticket
-                key={event.id}
-                event={event}
-                onSelect={(rect) => onSelect(index, rect)}
-              />
+              <div className="ticket-reveal" style={{ '--i': index }} key={event.id}>
+                <Ticket
+                  event={event}
+                  onSelect={(rect) => onSelect(index, rect)}
+                />
+              </div>
             ))}
           </div>
         </section>
