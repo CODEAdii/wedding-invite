@@ -133,6 +133,20 @@ export default function Hub({ onSelect, onReplay }) {
               <span className="hub-name">Komal</span>
             </h1>
 
+            <p className="hub-couple">
+              <span className="hub-couple-part">
+                <span className="hub-couple-role">The groom</span>
+                <span className="hub-couple-name">{WEDDING.groom.name}</span>
+              </span>
+              <span className="hub-couple-dot" aria-hidden="true">
+                ✦
+              </span>
+              <span className="hub-couple-part">
+                <span className="hub-couple-role">The bride</span>
+                <span className="hub-couple-name">{WEDDING.bride.name}</span>
+              </span>
+            </p>
+
             <p className="hub-lead">
               invite you to four celebrations across three golden days.
               <br />
@@ -191,8 +205,12 @@ export default function Hub({ onSelect, onReplay }) {
               every colour of this week with the people we love. Come for the rituals, stay for
               the music, and dance with us until the very end.
             </p>
-            <p className="hub-welcome-sign">Aditya &amp; Komal</p>
-            <p className="hub-welcome-family">With the Sharma &amp; Verma families</p>
+            <p className="hub-welcome-sign">
+              {WEDDING.groom.name} &amp; {WEDDING.bride.name}
+            </p>
+            <p className="hub-welcome-family">
+              With the {WEDDING.families} families
+            </p>
           </div>
 
           <aside className="hub-welcome-aside">
@@ -306,7 +324,9 @@ export default function Hub({ onSelect, onReplay }) {
         <Moments />
 
         <footer className="hub-foot">
-          <p className="hub-foot-names">Aditya &amp; Komal</p>
+          <p className="hub-foot-names">
+            {WEDDING.groom.name} &amp; {WEDDING.bride.name}
+          </p>
           <p className="hub-foot-tag">{WEDDING.hashtag}</p>
           <p className="hub-foot-thanks">
             Your presence is the only gift we could wish for — we can&apos;t wait to celebrate
@@ -315,7 +335,7 @@ export default function Hub({ onSelect, onReplay }) {
           <button type="button" className="hub-foot-replay" onClick={onReplay}>
             Open the envelope again
           </button>
-          <p className="hub-foot-small">With love, the Sharma &amp; Verma families</p>
+          <p className="hub-foot-small">With love, the {WEDDING.families} families</p>
         </footer>
       </main>
     </div>

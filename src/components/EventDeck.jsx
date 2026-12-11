@@ -85,9 +85,7 @@ function CelebrationSlide({ event, index, nextName, onNext }) {
                 <dt>Where</dt>
                 <dd>
                   {event.venue}
-                  <small>
-                    {WEDDING.venue}, {WEDDING.city}
-                  </small>
+                  <small>{WEDDING.address}</small>
                 </dd>
               </div>
               <div>
@@ -102,6 +100,19 @@ function CelebrationSlide({ event, index, nextName, onNext }) {
                 </dd>
               </div>
             </dl>
+
+            {event.id === 'shaadi' ? (
+              <div className="event-parents">
+                <div>
+                  <span>The groom&apos;s parents</span>
+                  <strong>{WEDDING.groom.parents.join(' & ')}</strong>
+                </div>
+                <div>
+                  <span>The bride&apos;s parents</span>
+                  <strong>{WEDDING.bride.parents.join(' & ')}</strong>
+                </div>
+              </div>
+            ) : null}
 
             <div className="event-actions">
               <button

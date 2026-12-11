@@ -1,4 +1,4 @@
-# Aditya & Komal — Digital Wedding Invitation
+# Aditya Maurya & Komal Sharma — Digital Wedding Invitation
 
 An Indian wedding invitation built around **four celebrations**: Mehndi, Sangeet, Haldi and
 Shaadi. A wax-sealed envelope opens onto a warm ivory hub; each celebration has its own
@@ -46,7 +46,7 @@ A full guide lives in `src/assets/photos/README.md`.
 | Section | Notes |
 | --- | --- |
 | Envelope | Sealed with a wax seal; tap it to break the seal, open the flap in 3D and lift the card out |
-| Hub | Aditya & Komal in gold script, the wedding date, a couple illustration in a gold arch, a warm welcome letter with an at-a-glance panel, and the four celebration cards |
+| Hub | Aditya Maurya & Komal Sharma with groom/bride roles, the wedding date, a couple illustration in a gold arch, a warm welcome letter with an at-a-glance panel, and the four celebration cards |
 | Celebrations | Mehndi (green), Sangeet (royal), Haldi (yellow) and Shaadi (maroon & beige), each opening into its own full-screen, swipeable card |
 | Celebration deck | Each celebration opens into a full-screen, swipeable card with its Hindi + English name, tagline, date, time, venue, dress code palette, a note, calendar download and directions |
 | The countdown | The final card in the deck: live countdown to the 22 Feb 2027 muhurat, wedding-day details, `.ics` download and directions |
@@ -63,7 +63,7 @@ slow shimmer on the names, staggered text reveals, and reduced-motion support.
 
 ## Make it yours
 
-- **Names, date, venue, hashtag** → `WEDDING` in `src/data/events.js`
+- **Names, groom/bride roles, parents, date, venue, coordinates, hashtag** → `WEDDING` in `src/data/events.js`
 - **Celebrations, times, dress codes, notes, themes** → `EVENTS` in `src/data/events.js`
 - **Countdown target** → `TARGET` in `src/components/Hub.jsx`
 - **Calendar entries** → `calendar` objects in `src/data/events.js`, default in `src/lib/calendar.js`

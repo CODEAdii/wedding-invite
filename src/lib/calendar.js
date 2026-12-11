@@ -3,7 +3,7 @@ import { EVENTS, WEDDING } from '../data/events'
 const FALLBACK_CALENDAR = {
   start: '20270222T033000Z',
   end: '20270222T173000Z',
-  summary: 'Wedding of Aditya & Komal',
+  summary: 'Wedding of Aditya Maurya & Komal Sharma',
   location: `${WEDDING.venue}, ${WEDDING.address}`,
   description:
     'Celebrate the wedding of Aditya and Komal. Baraat at 9:00 AM, muhurat at 10:00 AM IST, dinner at 7:30 PM.',
@@ -46,6 +46,10 @@ export function downloadIcs(event = WEDDING_CALENDAR) {
   setTimeout(() => URL.revokeObjectURL(url), 1500)
 }
 
-export const MAP_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-  `${WEDDING.venue}, ${WEDDING.address}`,
+const MAP_DESTINATION = WEDDING.coords
+  ? WEDDING.coords.replace(/\s+/g, '')
+  : `${WEDDING.venue}, ${WEDDING.address}`
+
+export const MAP_URL = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+  MAP_DESTINATION,
 )}`

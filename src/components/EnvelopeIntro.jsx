@@ -55,7 +55,9 @@ export default function EnvelopeIntro({ onReveal, onDone }) {
             <div className="letter">
               <span className="letter-eyebrow">The wedding of</span>
               <span className="letter-names">
-                Aditya <em>&amp;</em> Komal
+                {WEDDING.groom.name}
+                <br />
+                <em>&amp;</em> {WEDDING.bride.name}
               </span>
               <span className="letter-rule" />
               <span className="letter-date">22 · 02 · 2027</span>

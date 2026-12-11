@@ -4,9 +4,19 @@ export const WEDDING = {
   dateRange: "20 — 22 February 2027",
   muhurat: "10:00 AM",
   venue: "SHREE PARSHURAM SEVA SADAN",
-  address: "Kharga Choudhury Rd, Athgaon, Guwahati, Assam 781001",
+  address: "15, Kharga Choudhury Rd, Athgaon, Guwahati, Assam 781001",
+  coords: "26.1728075819862, 91.74172143971371",
   city: "Guwahati",
   hashtag: "#AdityaWedsKomal",
+  groom: {
+    name: "Aditya Maurya",
+    parents: ["Parash Nath Maurya", "Indu Maurya"],
+  },
+  bride: {
+    name: "Komal Sharma",
+    parents: ["Manoj Sharma", "Rinku Sharma"],
+  },
+  families: "Maurya & Sharma",
 };
 
 export const EVENTS = [
@@ -37,9 +47,9 @@ export const EVENTS = [
     calendar: {
       start: "20270220T043000Z",
       end: "20270220T083000Z",
-      summary: "Mehndi — Aditya & Komal",
+      summary: "Mehndi — Aditya Maurya & Komal Sharma",
       location:
-        "Shree Parshuram Seva Sadan, Kharga Choudhury Rd, Athgaon, Guwahati, Assam 781001",
+        "Shree Parshuram Seva Sadan, 15, Kharga Choudhury Rd, Athgaon, Guwahati, Assam 781001",
       description:
         "Mehndi ceremony for Aditya and Komal. 10:00 AM – 2:00 PM IST. Dress code: emerald greens and florals.",
       filename: "Aditya-Komal-Mehndi.ics",
@@ -73,9 +83,9 @@ export const EVENTS = [
     calendar: {
       start: "20270220T103000Z",
       end: "20270220T153000Z",
-      summary: "Sangeet — Aditya & Komal",
+      summary: "Sangeet — Aditya Maurya & Komal Sharma",
       location:
-        "Shree Parshuram Seva Sadan, Kharga Choudhury Rd, Athgaon, Guwahati, Assam 781001",
+        "Shree Parshuram Seva Sadan, 15, Kharga Choudhury Rd, Athgaon, Guwahati, Assam 781001",
       description:
         "Sangeet celebration for Aditya and Komal. 4:00 PM – 9:00 PM IST. Dress code: royal indigo, wine and gold.",
       filename: "Aditya-Komal-Sangeet.ics",
@@ -107,9 +117,9 @@ export const EVENTS = [
     },
     calendar: {
       start: "20270221T053000Z",
-      summary: "Haldi — Aditya & Komal",
+      summary: "Haldi — Aditya Maurya & Komal Sharma",
       location:
-        "Shree Parshuram Seva Sadan, Kharga Choudhury Rd, Athgaon, Guwahati, Assam 781001",
+        "Shree Parshuram Seva Sadan, 15, Kharga Choudhury Rd, Athgaon, Guwahati, Assam 781001",
       description:
         "Haldi ceremony for Aditya and Komal. 11:00 AM onwards IST. Dress code: marigold yellow and ivory.",
       filename: "Aditya-Komal-Haldi.ics",
@@ -142,9 +152,9 @@ export const EVENTS = [
     calendar: {
       start: "20270222T033000Z",
       end: "20270222T173000Z",
-      summary: "Wedding of Aditya & Komal",
+      summary: "Wedding of Aditya Maurya & Komal Sharma",
       location:
-        "Shree Parshuram Seva Sadan, Kharga Choudhury Rd, Athgaon, Guwahati, Assam 781001",
+        "Shree Parshuram Seva Sadan, 15, Kharga Choudhury Rd, Athgaon, Guwahati, Assam 781001",
       description:
         "Wedding of Aditya and Komal. Baraat at 9:00 AM, muhurat at 10:00 AM, dinner at 7:30 PM IST. Dress code: maroon, beige and gold.",
       filename: "Aditya-Komal-Shaadi.ics",
