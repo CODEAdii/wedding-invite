@@ -1,31 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef } from 'react'
 import { CornerFlourish, Divider, EventIcon, Mandala } from './Ornaments'
 import { CoupleArt } from './Art'
 import Moments from './Moments'
 import { EVENTS, WEDDING } from '../data/events'
 import { downloadIcs, MAP_URL } from '../lib/calendar'
-
-const TARGET = new Date('2027-02-22T10:00:00+05:30').getTime()
-const pad = (n) => String(n).padStart(2, '0')
-
-function getRemaining() {
-  const diff = Math.max(0, TARGET - Date.now())
-  return {
-    days: Math.floor(diff / 86400000),
-    hours: Math.floor((diff / 3600000) % 24),
-    minutes: Math.floor((diff / 60000) % 60),
-    seconds: Math.floor((diff / 1000) % 60),
-  }
-}
-
-function useCountdown() {
-  const [time, setTime] = useState(getRemaining)
-  useEffect(() => {
-    const id = setInterval(() => setTime(getRemaining()), 1000)
-    return () => clearInterval(id)
-  }, [])
-  return time
-}
+import { pad, useCountdown } from '../lib/countdown'
 
 function Arrow({ direction = 'right' }) {
   return (
@@ -50,7 +29,7 @@ function Ticket({ event, onSelect }) {
     <button
       type="button"
       className={`ticket ticket-${event.id}`}
-      onClick={onSelect}
+      onClick={(nativeEvent) => onSelect(nativeEvent.currentTarget.getBoundingClientRect())}
       aria-label={`Open the ${event.name} celebration`}
       style={{
         '--t-bg': event.card.bg,
@@ -155,7 +134,7 @@ export default function Hub({ onSelect, onReplay }) {
             </h1>
 
             <p className="hub-lead">
-              invite you to four days of colour, music and ceremony.
+              invite you to four celebrations across three golden days.
               <br />
               {' '}We would be so happy to have you beside us as we begin our life together.
             </p>
@@ -190,7 +169,7 @@ export default function Hub({ onSelect, onReplay }) {
                 <CoupleArt />
               </div>
             </div>
-            <p className="hub-art-caption">With love · Jaipur 2027</p>
+            <p className="hub-art-caption">With love · {WEDDING.city} 2027</p>
           </div>
         </section>
 
@@ -208,7 +187,7 @@ export default function Hub({ onSelect, onReplay }) {
             </h2>
             <Divider className="hub-welcome-divider" />
             <p className="hub-welcome-text">
-              From the first splash of haldi to the last song of the sangeet, we want to share
+              From the first swirl of mehndi to the last blessing of the shaadi, we want to share
               every colour of this week with the people we love. Come for the rituals, stay for
               the music, and dance with us until the very end.
             </p>
@@ -223,7 +202,7 @@ export default function Hub({ onSelect, onReplay }) {
               <span className="welcome-fact-num">04</span>
               <span>
                 <strong>Celebrations</strong>
-                <small>Haldi · Mehndi · Sangeet · Shaadi</small>
+                <small>Mehndi · Sangeet · Haldi · Shaadi</small>
               </span>
             </div>
 
@@ -238,8 +217,8 @@ export default function Hub({ onSelect, onReplay }) {
             <div className="welcome-fact">
               <span className="welcome-fact-num">01</span>
               <span>
-                <strong>Palace in Jaipur</strong>
-                <small>The Grand Palace Lawns</small>
+                <strong>{WEDDING.city}</strong>
+                <small>{WEDDING.venue}</small>
               </span>
             </div>
 
@@ -255,7 +234,7 @@ export default function Hub({ onSelect, onReplay }) {
             <p className="hub-section-mark">
               <span>02</span> The celebrations
             </p>
-            <h2 className="hub-section-title">Four days, four moods</h2>
+            <h2 className="hub-section-title">Four celebrations, four moods</h2>
             <p className="hub-section-sub">
               Each celebration opens into its own world. Tap a card to step inside.
             </p>
@@ -263,7 +242,11 @@ export default function Hub({ onSelect, onReplay }) {
 
           <div className="ticket-grid">
             {EVENTS.map((event, index) => (
-              <Ticket key={event.id} event={event} onSelect={() => onSelect(index)} />
+              <Ticket
+                key={event.id}
+                event={event}
+                onSelect={(rect) => onSelect(index, rect)}
+              />
             ))}
           </div>
         </section>

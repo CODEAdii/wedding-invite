@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Mandala } from './Ornaments'
+import { WEDDING } from '../data/events'
 
 export default function EnvelopeIntro({ onReveal, onDone }) {
   const [stage, setStage] = useState('closed') // closed | breaking | opening | leaving
@@ -58,7 +59,7 @@ export default function EnvelopeIntro({ onReveal, onDone }) {
               </span>
               <span className="letter-rule" />
               <span className="letter-date">22 · 02 · 2027</span>
-              <span className="letter-place">Jaipur, India</span>
+              <span className="letter-place">{WEDDING.city}, India</span>
             </div>
 
             <div className="env-front">

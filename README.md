@@ -1,6 +1,6 @@
 # Aditya & Komal — Digital Wedding Invitation
 
-An Indian wedding invitation built around **four celebrations**: Haldi, Mehndi, Sangeet and
+An Indian wedding invitation built around **four celebrations**: Mehndi, Sangeet, Haldi and
 Shaadi. A wax-sealed envelope opens onto a warm ivory hub; each celebration has its own
 colour-coded card, and tapping one opens a full-screen themed world:
 
@@ -47,17 +47,19 @@ A full guide lives in `src/assets/photos/README.md`.
 | --- | --- |
 | Envelope | Sealed with a wax seal; tap it to break the seal, open the flap in 3D and lift the card out |
 | Hub | Aditya & Komal in gold script, the wedding date, a couple illustration in a gold arch, a warm welcome letter with an at-a-glance panel, and the four celebration cards |
-| Celebrations | Haldi (yellow), Mehndi (green), Sangeet (royal) and Shaadi (maroon & beige), each with its own full-screen page |
-| Celebration page | Hindi and English name, tagline, date, time, venue, dress code with a colour palette, a note, calendar download and directions |
-| The wedding | Live countdown to the 22 Feb 2027 muhurat, wedding-day timings, `.ics` download and a Google Maps link |
+| Celebrations | Mehndi (green), Sangeet (royal), Haldi (yellow) and Shaadi (maroon & beige), each opening into its own full-screen, swipeable card |
+| Celebration deck | Each celebration opens into a full-screen, swipeable card with its Hindi + English name, tagline, date, time, venue, dress code palette, a note, calendar download and directions |
+| The countdown | The final card in the deck: live countdown to the 22 Feb 2027 muhurat, wedding-day details, `.ics` download and directions |
 | Our moments | A photo gallery fed by `src/assets/photos/` (hidden until photos are added) |
 
-Navigation: tap a celebration card, use the previous/next event links, press ← / → inside a
-celebration, or press Escape / “All celebrations” to return to the hub.
+Navigation: tap a celebration card to expand it into a full-screen deck. Swipe left/right (or use
+the arrows on desktop) to move between the four celebrations; the fifth card is the countdown.
+Scroll inside a card for all its details, or use the **Next** link at the end of the card.
+Escape or “All celebrations” closes the deck and returns to the hub.
 
-Little details: themed paisley, sun, peacock-feather and mandap line art, floating petals in
-each celebration's colours, slow shimmer on the names, staggered text reveals, and
-reduced-motion support.
+Little details: card-to-fullscreen expansion, themed paisley, sun, peacock-feather and mandap
+line art, floating petals in each celebration's colours, a progress line and swipe dots,
+slow shimmer on the names, staggered text reveals, and reduced-motion support.
 
 ## Make it yours
 
@@ -71,13 +73,13 @@ reduced-motion support.
 - **Colours, type and animations** → `src/styles.css` (theme variables live under “themes”)
 - **Envelope** → `src/components/EnvelopeIntro.jsx`
 
-The "Grand Palace Lawns, Jaipur" venue and family details are placeholders — swap in the real
-ones before sharing the link.
+The venue, family names and wedding timings are placeholders — swap in the real details
+before sharing the link.
 
 ## Notes
 
 - Fonts load from Google Fonts (Cormorant Garamond, Marcellus, Great Vibes, Jost, Tiro Devanagari).
-- The hub scrolls naturally; each celebration page is a fixed full-screen layer with its own scroll.
-- Fully keyboard accessible: the envelope opens with Enter/Space, celebrations switch with ← / →,
+- The hub scrolls naturally; the celebration deck is a full-screen, swipeable layer, and each card scrolls vertically when its content is taller than the screen.
+- Fully keyboard accessible: the envelope opens with Enter/Space, deck cards switch with ← / →,
   and Escape returns to the hub.
 - Animations respect `prefers-reduced-motion`.
