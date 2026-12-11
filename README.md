@@ -28,6 +28,23 @@ pnpm preview     # preview the production build
 > `pnpm-workspace.yaml` allows only `esbuild` to run its install script — pnpm 10+ blocks
 > dependency build scripts by default, and Vite needs esbuild's binary.
 
+## Link previews
+
+The site ships a **1200 × 630 share image** at `public/og-image.jpg` plus full Open Graph and
+Twitter metadata (`og:title`, `og:description`, `og:image`, `twitter:card`, etc.). If the names,
+venue or dates change, replace that image too.
+
+The absolute share URL is filled in automatically at build time:
+
+- On **Vercel**, it uses `VERCEL_PROJECT_PRODUCTION_URL`, then `VERCEL_URL`.
+- For a **custom domain**, set `VITE_SITE_URL=https://your-domain.com` in the Vercel project
+  environment variables and redeploy.
+- Locally, the placeholder falls back to `http://localhost:5173`.
+
+After changing domains, redeploy and refresh the preview cache with the
+[Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) or by sharing a fresh
+query string of the link.
+
 ## Your photos
 
 Drop photos into **`src/assets/photos/`** — the **Our moments** section picks them up
