@@ -1,17 +1,27 @@
-export function downloadIcs() {
+const WEDDING = {
+  start: '20270222T043000Z',
+  end: '20270222T173000Z',
+  summary: 'Wedding of Aditya & Komal',
+  location: 'The Grand Palace Lawns, Amer Road, Jaipur, Rajasthan',
+  description:
+    'Celebrate the wedding of Aditya and Komal. Baraat at 9:00 AM, muhurat at 10:00 AM IST, dinner at 7:30 PM. Please arrive by 8:30 AM.',
+  filename: 'Aditya-Komal-Wedding.ics',
+}
+
+export function downloadIcs(event = WEDDING) {
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
     'PRODID:-//Aditya and Komal Wedding//EN',
     'CALSCALE:GREGORIAN',
     'BEGIN:VEVENT',
-    'UID:aditya-komal-wedding-20270222@invite',
+    `UID:${event.filename.replace(/\.ics$/, '').toLowerCase()}@invite`,
     'DTSTAMP:20260101T000000Z',
-    'DTSTART:20270222T043000Z',
-    'DTEND:20270222T083000Z',
-    'SUMMARY:Wedding of Aditya & Komal',
-    'LOCATION:The Grand Palace Lawns, Amer Road, Jaipur, Rajasthan',
-    'DESCRIPTION:Celebrate the wedding of Aditya and Komal. Muhurat at 10:00 AM IST. Please arrive by 9:30 AM.',
+    `DTSTART:${event.start}`,
+    `DTEND:${event.end}`,
+    `SUMMARY:${event.summary}`,
+    `LOCATION:${event.location}`,
+    `DESCRIPTION:${event.description}`,
     'END:VEVENT',
     'END:VCALENDAR',
   ]
@@ -19,7 +29,7 @@ export function downloadIcs() {
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = url
-  a.download = 'Aditya-Komal-Wedding.ics'
+  a.download = event.filename
   document.body.appendChild(a)
   a.click()
   document.body.removeChild(a)

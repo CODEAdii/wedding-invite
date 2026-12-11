@@ -1,12 +1,12 @@
 import { useMemo } from 'react'
 
-const COLORS = ['#e2a13c', '#d9867f', '#c9a24b', '#e6b96a', '#cf8f4a']
+const DEFAULT_COLORS = ['#e2a13c', '#d9867f', '#c9a24b', '#e6b96a', '#cf8f4a']
 
-export default function Petals({ active }) {
+export default function Petals({ active, colors = DEFAULT_COLORS, count = 16 }) {
   const petals = useMemo(
     () =>
-      Array.from({ length: 16 }).map((_, i) => {
-        const size = 6 + Math.random() * 6
+      Array.from({ length: count }).map((_, i) => {
+        const size = 5 + Math.random() * 7
         return {
           id: i,
           left: Math.random() * 100,
@@ -14,11 +14,11 @@ export default function Petals({ active }) {
           delay: Math.random() * 18,
           duration: 16 + Math.random() * 16,
           drift: (Math.random() - 0.5) * 22,
-          color: COLORS[i % COLORS.length],
-          opacity: 0.22 + Math.random() * 0.28,
+          color: colors[i % colors.length],
+          opacity: 0.18 + Math.random() * 0.26,
         }
       }),
-    [],
+    [colors, count],
   )
 
   return (

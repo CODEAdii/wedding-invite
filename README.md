@@ -1,9 +1,15 @@
 # Aditya & Komal — Digital Wedding Invitation
 
-An Indian-style wedding invitation that behaves like a real card, not a website: a wax-sealed
-envelope opens to reveal a gold-bordered invitation card that you turn page by page — the
-invitation, the countdown, the celebrations, the venue, a photo gallery and a closing note,
-with hand-drawn illustrations of the couple, a dhol player and a mandap.
+An Indian wedding invitation built around **four celebrations**: Haldi, Mehndi, Sangeet and
+Shaadi. A wax-sealed envelope opens onto a warm ivory hub; each celebration has its own
+colour-coded card, and tapping one opens a full-screen themed world:
+
+| Celebration | Look |
+| --- | --- |
+| Haldi | Marigold yellow and ivory |
+| Mehndi | Deep emerald green and henna |
+| Sangeet | Royal indigo, wine and gold |
+| Shaadi | Maroon, beige and gold |
 
 Built with **React + Vite** (UI only — no backend).
 
@@ -24,45 +30,45 @@ pnpm preview     # preview the production build
 
 ## Your photos
 
-Drop photos into **`src/assets/photos/`** — the **Our moments** card picks them up automatically,
-no code changes needed.
+Drop photos into **`src/assets/photos/`** — the **Our moments** section picks them up
+automatically, no code changes needed.
 
 - Formats: `.jpg`, `.jpeg`, `.png`, `.webp`, `.avif` (lowercase names recommended)
 - Order: sorted by file name, so use `01.jpg`, `02.jpg`, `03.jpg` …
 - Recommended: portrait or square, ~1200 px wide, under ~500 KB each
 - The gallery crops to a 4:5 portrait frame, so keep faces centred
-- 1 or 2 photos get a larger centred layout; 3+ fill a neat grid
+- The section stays hidden while the folder is empty
 
 A full guide lives in `src/assets/photos/README.md`.
 
 ## The experience
 
-| Card | Notes |
+| Section | Notes |
 | --- | --- |
 | Envelope | Sealed with a wax seal; tap it to break the seal, open the flap in 3D and lift the card out |
-| The invitation | Ganesh shloka, Aditya & Komal in gold script, date, muhurat and venue |
-| Save the date | Live countdown to 22 Feb 2027, 10:00 AM IST, plus an "Add to calendar" `.ics` download |
-| The celebrations | Haldi, Mehndi, Sangeet and Baraat & Wedding with times, places and dress codes |
-| The venue | Mandap illustration, address, timings and a Google Maps link |
-| Our moments | A photo gallery fed by `src/assets/photos/` (shows a graceful "coming soon" state while empty) |
-| With love | Couple illustration, hashtag and a "reopen the envelope" link |
+| Hub | Aditya & Komal in gold script, the wedding date, a couple illustration in a gold arch, a warm welcome letter with an at-a-glance panel, and the four celebration cards |
+| Celebrations | Haldi (yellow), Mehndi (green), Sangeet (royal) and Shaadi (maroon & beige), each with its own full-screen page |
+| Celebration page | Hindi and English name, tagline, date, time, venue, dress code with a colour palette, a note, calendar download and directions |
+| The wedding | Live countdown to the 22 Feb 2027 muhurat, wedding-day timings, `.ics` download and a Google Maps link |
+| Our moments | A photo gallery fed by `src/assets/photos/` (hidden until photos are added) |
 
-Navigation: on-screen arrows, the gold dots (jump to any card), a "Turn the card" link,
-keyboard ← / →, and horizontal swipe on touch screens.
+Navigation: tap a celebration card, use the previous/next event links, press ← / → inside a
+celebration, or press Escape / “All celebrations” to return to the hub.
 
-Little details: staggered text reveals on every card, letter-spacing and blur-in title
-animations, a gold shimmer on the names, a ticking countdown, floating marigold petals,
-and reduced-motion support.
+Little details: themed paisley, sun, peacock-feather and mandap line art, floating petals in
+each celebration's colours, slow shimmer on the names, staggered text reveals, and
+reduced-motion support.
 
 ## Make it yours
 
-- **Names, date, venue (cover)** → `src/components/pages/CoverPage.jsx`
-- **Countdown target** → `TARGET` in `src/components/pages/CountdownPage.jsx`
-- **Events / dress codes** → `events` array in `src/components/pages/CelebrationsPage.jsx`
-- **Venue + map link** → `src/components/pages/VenuePage.jsx`, `src/lib/calendar.js`
+- **Names, date, venue, hashtag** → `WEDDING` in `src/data/events.js`
+- **Celebrations, times, dress codes, notes, themes** → `EVENTS` in `src/data/events.js`
+- **Countdown target** → `TARGET` in `src/components/Hub.jsx`
+- **Calendar entries** → `calendar` objects in `src/data/events.js`, default in `src/lib/calendar.js`
+- **Map link** → `MAP_URL` in `src/lib/calendar.js`
 - **Photos** → `src/assets/photos/` (see above)
-- **Illustrations** → `src/components/Art.jsx` (hand-drawn SVG, edit colours and shapes there)
-- **Colours, type and animations** → `src/styles.css` (`:root` tokens at the top)
+- **Illustrations** → `src/components/Art.jsx` (couple) and `src/components/Motifs.jsx` (celebration motifs)
+- **Colours, type and animations** → `src/styles.css` (theme variables live under “themes”)
 - **Envelope** → `src/components/EnvelopeIntro.jsx`
 
 The "Grand Palace Lawns, Jaipur" venue and family details are placeholders — swap in the real
@@ -71,7 +77,7 @@ ones before sharing the link.
 ## Notes
 
 - Fonts load from Google Fonts (Cormorant Garamond, Marcellus, Great Vibes, Jost, Tiro Devanagari).
-- The card is height-locked to the viewport; very short screens get a compact layout and the
-  card body scrolls if needed.
-- Fully keyboard accessible: the envelope opens with Enter/Space, cards turn with ← / →.
+- The hub scrolls naturally; each celebration page is a fixed full-screen layer with its own scroll.
+- Fully keyboard accessible: the envelope opens with Enter/Space, celebrations switch with ← / →,
+  and Escape returns to the hub.
 - Animations respect `prefers-reduced-motion`.

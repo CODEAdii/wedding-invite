@@ -160,6 +160,15 @@ export function EventIcon({ name }) {
         <path d="M24 12l-3-4h6l-3 4Z" opacity="0.8" />
       </>
     ),
+    shaadi: (
+      <>
+        <circle cx="18" cy="27" r="9.5" />
+        <circle cx="30" cy="27" r="9.5" />
+        <path d="M24 12l-3-4h6l-3 4Z" opacity="0.8" />
+        <path d="M8 38c0-7 3-12 7-14M40 38c0-7-3-12-7-14" opacity="0.45" />
+        <path d="M6 38h36" opacity="0.45" />
+      </>
+    ),
     reception: (
       <>
         <path d="M12 12h8l-4 10-4-10ZM12 12h8M16 22v9M12 34h8" />
