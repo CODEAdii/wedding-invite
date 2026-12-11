@@ -33,11 +33,14 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 html,
 body {
   min-height: 100%;
+  touch-action: pan-x pan-y;
 }
 
 body {
@@ -1757,7 +1760,7 @@ svg {
 }
 
 .event-hindi {
-  margin-top: clamp(16px, 2.6vh, 24px);
+  margin-top: clamp(18px, 2.8vh, 26px);
   font-family: var(--font-hindi);
   font-size: clamp(1rem, 2.4vw, 1.4rem);
   letter-spacing: 0.14em;
@@ -1765,12 +1768,12 @@ svg {
 }
 
 .event-name {
-  margin: 2px 0 10px;
+  margin: clamp(10px, 1.8vh, 16px) 0 12px;
+  padding: 0.04em 0 0.14em;
   font-family: var(--font-script);
   font-weight: 400;
   font-size: clamp(3.6rem, 9.6vw, 7rem);
-  line-height: 0.98;
-  padding-bottom: 0.08em;
+  line-height: 1.14;
   background: var(--ev-name-grad);
   -webkit-background-clip: text;
   background-clip: text;
@@ -2209,6 +2212,7 @@ svg {
   --ev-dot: rgba(150, 104, 14, 0.14);
   --ev-vignette: rgba(122, 84, 10, 0.14);
   --ev-bar-bg: rgba(255, 248, 227, 0.62);
+  --ev-ui-bg: rgba(255, 248, 227, 0.94);
   --ev-name-grad: linear-gradient(100deg, #7f4c03 0%, #d69a1d 46%, #8a5304 100%);
   --ev-panel-bg: rgba(255, 252, 243, 0.72);
   --ev-panel-ink: #3b2907;
@@ -2230,6 +2234,7 @@ svg {
   --ev-dot: rgba(242, 235, 214, 0.1);
   --ev-vignette: rgba(2, 20, 14, 0.45);
   --ev-bar-bg: rgba(8, 40, 29, 0.58);
+  --ev-ui-bg: rgba(8, 40, 29, 0.94);
   --ev-name-grad: linear-gradient(100deg, #cfb87f 0%, #f7eed4 48%, #b9a066 100%);
   --ev-panel-bg: rgba(6, 32, 23, 0.52);
   --ev-panel-ink: #f2ebd6;
@@ -2251,6 +2256,7 @@ svg {
   --ev-dot: rgba(245, 232, 200, 0.1);
   --ev-vignette: rgba(8, 5, 28, 0.48);
   --ev-bar-bg: rgba(16, 12, 47, 0.6);
+  --ev-ui-bg: rgba(16, 12, 47, 0.94);
   --ev-name-grad: linear-gradient(100deg, #c9a45c 0%, #f6e3b4 46%, #b98d48 100%);
   --ev-panel-bg: rgba(14, 10, 44, 0.52);
   --ev-panel-ink: #f5e8c8;
@@ -2272,6 +2278,7 @@ svg {
   --ev-dot: rgba(244, 231, 207, 0.1);
   --ev-vignette: rgba(18, 2, 7, 0.5);
   --ev-bar-bg: rgba(36, 4, 12, 0.62);
+  --ev-ui-bg: rgba(36, 4, 12, 0.94);
   --ev-name-grad: linear-gradient(100deg, #c9a86b 0%, #f8eed8 46%, #b9975c 100%);
   --ev-panel-bg: linear-gradient(165deg, #f8efdd 0%, #ecdcbd 100%);
   --ev-panel-ink: #4d0b18;
@@ -3039,9 +3046,27 @@ svg {
   }
 
   .deck-ui {
-    padding-left: 12px;
-    padding-right: 12px;
-    padding-top: 26px;
+    justify-content: center;
+    padding: 14px 16px calc(12px + env(safe-area-inset-bottom));
+    background: var(--ev-ui-bg);
+    border-top: 1px solid var(--ev-line);
+  }
+
+  .deck-ui-center {
+    flex: 0 1 auto;
+    flex-direction: row;
+    gap: 12px;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .deck-hint {
+    font-size: 0.38rem;
+    letter-spacing: 0.12em;
   }
 
   .deck-arrow {

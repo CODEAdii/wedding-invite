@@ -10,6 +10,23 @@ export default function App() {
     document.body.classList.toggle('locked', !opened)
   }, [opened])
 
+  useEffect(() => {
+    const preventGesture = (event) => event.preventDefault()
+    const preventPinch = (event) => {
+      if (event.touches && event.touches.length > 1) event.preventDefault()
+    }
+
+    document.addEventListener('gesturestart', preventGesture, { passive: false })
+    document.addEventListener('gesturechange', preventGesture, { passive: false })
+    document.addEventListener('touchmove', preventPinch, { passive: false })
+
+    return () => {
+      document.removeEventListener('gesturestart', preventGesture)
+      document.removeEventListener('gesturechange', preventGesture)
+      document.removeEventListener('touchmove', preventPinch)
+    }
+  }, [])
+
   const replay = () => {
     window.scrollTo({ top: 0, behavior: 'auto' })
     setOpened(false)
