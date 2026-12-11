@@ -151,26 +151,18 @@ export default function Hub({ onSelect, onReplay }) {
             </p>
 
             <h1 className="hub-names">
-              <span className="hub-name">Aditya</span>
+              <span className="hub-name-block">
+                <span className="hub-couple-role">The groom</span>
+                <span className="hub-name">{WEDDING.groom.name}</span>
+              </span>
               <span className="hub-amp" aria-hidden="true">
                 &amp;
               </span>
-              <span className="hub-name">Komal</span>
-            </h1>
-
-            <p className="hub-couple">
-              <span className="hub-couple-part">
-                <span className="hub-couple-role">The groom</span>
-                <span className="hub-couple-name">{WEDDING.groom.name}</span>
-              </span>
-              <span className="hub-couple-dot" aria-hidden="true">
-                ✦
-              </span>
-              <span className="hub-couple-part">
+              <span className="hub-name-block">
                 <span className="hub-couple-role">The bride</span>
-                <span className="hub-couple-name">{WEDDING.bride.name}</span>
+                <span className="hub-name">{WEDDING.bride.name}</span>
               </span>
-            </p>
+            </h1>
 
             <p className="hub-lead">
               invite you to four celebrations across three golden days.
