@@ -1447,9 +1447,7 @@ svg {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background-image: radial-gradient(var(--ev-dot) 0.7px, transparent 0.7px),
-    radial-gradient(ellipse at 50% 42%, transparent 46%, var(--ev-vignette) 100%);
-  background-size: 22px 22px, 100% 100%;
+  background: radial-gradient(ellipse at 50% 42%, transparent 46%, var(--ev-vignette) 100%);
 }
 
 .slide-motif {
@@ -2228,7 +2226,6 @@ svg {
   --ev-accent-2: #e0a233;
   --ev-line: rgba(150, 104, 14, 0.24);
   --ev-frame: rgba(150, 104, 14, 0.3);
-  --ev-dot: rgba(150, 104, 14, 0.14);
   --ev-vignette: rgba(122, 84, 10, 0.14);
   --ev-bar-bg: rgba(255, 248, 227, 0.62);
   --ev-ui-bg: rgba(255, 248, 227, 0.94);
@@ -2250,7 +2247,6 @@ svg {
   --ev-accent-2: #9cc48b;
   --ev-line: rgba(216, 196, 139, 0.24);
   --ev-frame: rgba(216, 196, 139, 0.28);
-  --ev-dot: rgba(242, 235, 214, 0.1);
   --ev-vignette: rgba(2, 20, 14, 0.45);
   --ev-bar-bg: rgba(8, 40, 29, 0.58);
   --ev-ui-bg: rgba(8, 40, 29, 0.94);
@@ -2272,7 +2268,6 @@ svg {
   --ev-accent-2: #c98bb5;
   --ev-line: rgba(227, 191, 114, 0.24);
   --ev-frame: rgba(227, 191, 114, 0.3);
-  --ev-dot: rgba(245, 232, 200, 0.1);
   --ev-vignette: rgba(8, 5, 28, 0.48);
   --ev-bar-bg: rgba(16, 12, 47, 0.6);
   --ev-ui-bg: rgba(16, 12, 47, 0.94);
@@ -2294,7 +2289,6 @@ svg {
   --ev-accent-2: #c9a24b;
   --ev-line: rgba(228, 207, 161, 0.24);
   --ev-frame: rgba(228, 207, 161, 0.3);
-  --ev-dot: rgba(244, 231, 207, 0.1);
   --ev-vignette: rgba(18, 2, 7, 0.5);
   --ev-bar-bg: rgba(36, 4, 12, 0.62);
   --ev-ui-bg: rgba(36, 4, 12, 0.94);
